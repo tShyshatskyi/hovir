@@ -65,9 +65,14 @@ pub const FILES: &[Spec] = &[
     Spec { rel: "mt/ru-uk/config.json", url: hf!("ru-uk", "6d8a744ed6eafd9003bcc2b052c4575de0485e1e", "config.json"), gz: None, size: 1389, sha256: "e2a6635aae8482eed76253df45a596d4c0d233e8bf308bb53123662cf3a4ce16" },
 ];
 
+/// The files this build needs (no translation models without the offline translator).
+pub fn files() -> impl Iterator<Item = &'static Spec> {
+    FILES.iter().filter(|f| crate::OFFLINE_MT || !f.rel.starts_with("mt/"))
+}
+
 /// Bytes to download for the files that are missing.
 pub fn missing_bytes(dir: &Path) -> u64 {
-    FILES.iter().filter(|f| !present(dir, f)).map(|f| f.gz.map_or(f.size, |g| g.0)).sum()
+    files().filter(|f| !present(dir, f)).map(|f| f.gz.map_or(f.size, |g| g.0)).sum()
 }
 
 /// The file is in place with its size (its SHA-256 was checked when it was downloaded).
@@ -76,14 +81,14 @@ pub fn present(dir: &Path, f: &Spec) -> bool {
 }
 
 pub fn all_present(dir: &Path) -> bool {
-    FILES.iter().all(|f| present(dir, f))
+    files().all(|f| present(dir, f))
 }
 
 /// Download every missing file into `dir`. `progress(done, total)` in bytes over all missing files.
 pub fn download_all(dir: &Path, mut progress: impl FnMut(u64, u64)) -> Result<(), String> {
     let total = missing_bytes(dir);
     let mut done = 0u64;
-    for f in FILES {
+    for f in files() {
         if present(dir, f) {
             continue;
         }

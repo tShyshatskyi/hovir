@@ -30,7 +30,7 @@ a transcript, so if you drift off you can catch up, copy it or save it.
 
 1. Check your Mac: Apple menu → **About This Mac** → "Chip".
    - **Apple M1/M2/M3/M4** → `Hovir_…_aarch64.dmg`
-   - **Intel** → `Hovir_…_x64.dmg`
+   - **Intel** → `Hovir_…_x64.dmg` (translates online only: with no internet it shows the original words)
 2. Open the `.dmg` and drag **Hovir** into **Applications**.
 3. Open Hovir. The first time, macOS says it can't verify the app. Click **Done**.
 4. Go to **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to "Hovir"

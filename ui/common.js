@@ -26,6 +26,7 @@ const STRINGS = {
     online: 'Online translation (much better)',
     onlineHint: 'Only the text of the captions is sent to Google Translate, never your audio. Off: everything stays on this computer, but translation is weaker.',
     offlineFallback: 'Online translation is unavailable right now – using the offline translator.',
+    noTranslation: 'Translation is unavailable right now (no internet?) – showing the original words.',
   },
   uk: {
     chooseHint: 'Субтитри будуть цією мовою. Мовлення іншою мовою перекладається на неї.',
@@ -50,6 +51,7 @@ const STRINGS = {
     online: 'Онлайн-переклад (набагато краще)',
     onlineHint: 'До Google Перекладача надсилається лише текст субтитрів, ніколи не звук. Вимкнено: все залишається на цьому комп’ютері, але переклад слабший.',
     offlineFallback: 'Онлайн-переклад зараз недоступний – перекладаю офлайн.',
+    noTranslation: 'Переклад зараз недоступний (немає інтернету?) – показую оригінал.',
   },
 };
 

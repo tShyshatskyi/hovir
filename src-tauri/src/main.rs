@@ -182,7 +182,14 @@ fn start_translator(app: &AppHandle, s: &Shared) {
                         }
                         t
                     }
-                    Err(e) => format!("(translation failed: {e})"),
+                    // no translation possible (offline-only build, or both ways failed): show the words as said
+                    Err(_) => {
+                        if told_offline.is_none_or(|t| t.elapsed().as_secs() > 300) {
+                            told_offline = Some(Instant::now());
+                            let _ = app.emit("notice-key", "noTranslation");
+                        }
+                        job.text.clone()
+                    }
                 };
                 if let Some(p) = s.phrases.lock().unwrap().iter_mut().rev().find(|p| p.id == job.id) {
                     p.translation = Some(out.clone());

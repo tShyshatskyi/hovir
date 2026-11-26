@@ -6,11 +6,15 @@ edition = "2024"
 license = "GPL-3.0-or-later"
 publish = false
 
+[features]
+default = ["offline-mt"]
+offline-mt = ["hovir-core/offline-mt"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-hovir-core = { path = "../core" }
+hovir-core = { path = "../core", default-features = false }
 tauri = { version = "2", features = ["macos-private-api"] }
 tauri-plugin-opener = "2"
 tauri-plugin-dialog = "2"

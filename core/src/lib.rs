@@ -4,10 +4,15 @@
 pub mod asr;
 pub mod audio;
 pub mod models;
+#[cfg(feature = "offline-mt")]
+mod marian;
 pub mod mt;
 pub mod online;
 pub mod resample;
 pub mod spm;
+
+/// Whether this build has the offline translator (not on Intel Macs: onnxruntime has no library for them).
+pub const OFFLINE_MT: bool = cfg!(feature = "offline-mt");
 
 /// The languages we recognize, as tinyasr codes.
 pub const LANGS: [&str; 3] = ["uk", "en", "ru"];
