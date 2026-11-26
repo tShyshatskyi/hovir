@@ -1,0 +1,10 @@
+upstream/
+target/
+node_modules/
+*.onnx
+*.tzf
+*.wav
+.models/
+src-tauri/gen/
+LOG.md
+PROGRESS.md

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hovir captions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="captions-window">
+  <div class="panel" id="panel">
+    <div id="lines" class="caption-lines" aria-live="polite"></div>
+  </div>
+  <!-- invisible handles to resize the frameless window from any edge or corner -->
+  <div class="grip n" data-dir="North"></div>
+  <div class="grip s" data-dir="South"></div>
+  <div class="grip e" data-dir="East"></div>
+  <div class="grip w" data-dir="West"></div>
+  <div class="grip ne" data-dir="NorthEast"></div>
+  <div class="grip nw" data-dir="NorthWest"></div>
+  <div class="grip se" data-dir="SouthEast"></div>
+  <div class="grip sw" data-dir="SouthWest"></div>
+  <script src="common.js"></script>
+  <script src="captions.js"></script>
+</body>
+</html>

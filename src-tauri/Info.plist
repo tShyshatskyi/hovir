@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Hovir listens to your microphone to caption and translate what you say. Audio never leaves this computer.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>Hovir listens to the call's sound to caption and translate what others say. Audio never leaves this computer.</string>
+</dict>
+</plist>

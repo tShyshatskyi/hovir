@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hovir</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="main-window">
+  <!-- first start: pick the language -->
+  <div id="chooser" class="chooser" hidden>
+    <h1>Choose your language<br><span>Оберіть вашу мову</span></h1>
+    <div class="choices">
+      <button data-lang="en">English</button>
+      <button data-lang="uk">Українська</button>
+    </div>
+    <p>Captions will be in this language.<br>Субтитри будуть цією мовою.</p>
+  </div>
+
+  <header class="top">
+    <div class="brand">Hovir</div>
+    <label class="switch" id="power-box">
+      <input type="checkbox" id="power" role="switch">
+      <span class="track"><span class="knob"></span></span>
+      <span><span data-t="captions"></span>: <b id="power-label"></b></span>
+    </label>
+  </header>
+
+  <div id="status" class="status" hidden>
+    <p id="status-text"></p>
+    <div id="progress" class="progress" hidden><span></span></div>
+    <button id="retry" hidden data-t="retry"></button>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button data-tab="settings" class="on" data-t="tabSettings"></button>
+    <button data-tab="transcript" data-t="tabTranscript"></button>
+  </nav>
+
+  <main id="tab-settings" class="tab">
+    <section>
+      <h2 data-t="language"></h2>
+      <div class="segmented" id="lang">
+        <button data-lang="en">English</button>
+        <button data-lang="uk">Українська</button>
+      </div>
+      <p class="hint" data-t="languageHint"></p>
+      <label class="check top-gap"><input type="checkbox" id="online"><span data-t="online"></span></label>
+      <p class="hint" data-t="onlineHint"></p>
+    </section>
+
+    <section>
+      <h2 data-t="sound"></h2>
+      <label class="field">
+        <span data-t="output"></span>
+        <select id="output"></select>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="them">
+        <span data-t="captionThem"></span>
+        <span class="meter"><span id="lvl-them"></span></span>
+      </label>
+      <label class="field">
+        <span data-t="mic"></span>
+        <select id="mic"></select>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="me">
+        <span data-t="captionMe"></span>
+        <span class="meter"><span id="lvl-me"></span></span>
+      </label>
+      <p class="hint" data-t="soundTip"></p>
+    </section>
+
+    <section>
+      <h2 data-t="captionsWindow"></h2>
+      <label class="field">
+        <span data-t="background"></span>
+        <span class="range"><small data-t="seeThrough"></small><input type="range" id="opacity" min="0" max="100" step="5"><small data-t="solid"></small></span>
+      </label>
+      <label class="field">
+        <span data-t="size"></span>
+        <span class="range"><small>A</small><input type="range" id="size" min="14" max="56" step="2"><big>A</big></span>
+      </label>
+      <label class="field">
+        <span data-t="lines"></span>
+        <select id="lines">
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="original"><span data-t="original"></span></label>
+      <label class="check"><input type="checkbox" id="on_top"><span data-t="onTop"></span></label>
+      <p class="hint" data-t="captionsTip"></p>
+    </section>
+  </main>
+
+  <main id="tab-transcript" class="tab" hidden>
+    <div class="toolbar">
+      <div class="segmented" id="view">
+        <button data-view="both" data-t="both"></button>
+        <button data-view="original" data-t="originalView"></button>
+        <button data-view="translation" data-t="translationView"></button>
+      </div>
+      <span class="spacer"></span>
+      <button id="copy" data-t="copy"></button>
+      <button id="save" data-t="save"></button>
+      <button id="clear" data-t="clear"></button>
+    </div>
+    <div id="list" class="list view-both"></div>
+    <button id="latest" class="latest" hidden data-t="latest"></button>
+  </main>
+
+  <footer id="notice" class="notice" hidden></footer>
+
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

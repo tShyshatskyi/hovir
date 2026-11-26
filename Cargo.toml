@@ -1,0 +1,10 @@
+[workspace]
+resolver = "3"
+members = ["core", "src-tauri"]
+
+# tinyasr's own build settings (engine/tinyasr), for the whole app
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
