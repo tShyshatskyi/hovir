@@ -26,7 +26,7 @@ a transcript, so if you drift off you can catch up, copy it or save it.
    The app isn't signed with a paid certificate, which is the only reason for this warning.
 3. On first start, Hovir downloads its speech and translation models (about 350 MB, once).
 
-### Mac (macOS 14.6 or newer)
+### Mac (macOS 14.2 or newer; 14.6 or newer recommended)
 
 1. Check your Mac: Apple menu → **About This Mac** → "Chip".
    - **Apple M1/M2/M3/M4** → `Hovir_…_aarch64.dmg`
@@ -37,6 +37,8 @@ a transcript, so if you drift off you can catch up, copy it or save it.
    and enter your password. You only do this once. (The app isn't signed with a paid Apple certificate.)
 5. When Hovir asks for the **Microphone** and for recording **System Audio**, click **Allow**. Without
    these it can't hear the call.
+6. If others' words never appear on macOS 14.2–14.5, update macOS (Apple menu → **System Settings →
+   General → Software Update**): hearing the computer's sound is most reliable on 14.6 or newer.
 
 ## Use
 
@@ -93,7 +95,7 @@ Hovir показує, що кажуть люди в дзвінку Zoom (або 
 2. Відкрийте. Якщо Windows пише **«Windows захистила ваш ПК»** – **Докладніше → Усе одно запустити**.
 3. Під час першого запуску Hovir один раз завантажує моделі (~350 МБ).
 
-### Встановлення – Mac (macOS 14.6 або новіша)
+### Встановлення – Mac (macOS 14.2 або новіша, краще 14.6+)
 
 1. Меню Apple → **Про цей Mac** → «Чип»: **Apple M…** → `Hovir_…_aarch64.dmg`, **Intel** → `Hovir_…_x64.dmg`.
 2. Відкрийте `.dmg` і перетягніть **Hovir** у **Програми**.
@@ -101,6 +103,8 @@ Hovir показує, що кажуть люди в дзвінку Zoom (або 
 4. **Системні параметри → Приватність і безпека**, прокрутіть униз, **Усе одно відкрити** біля «Hovir»,
    введіть пароль. Це лише один раз.
 5. Коли Hovir попросить доступ до **Мікрофона** і **Запису системного аудіо** – **Дозволити**.
+6. Якщо на macOS 14.2–14.5 не з’являються слова інших – оновіть macOS (**Системні параметри → Загальні →
+   Оновлення ПЗ**).
 
 ### Як користуватися
 
@@ -124,7 +128,7 @@ Hovir показує, що кажуть люди в дзвінку Zoom (або 
 | Path | What |
 |---|---|
 | `engine/tinyasr` | Speech recognition: tinyasr by Danil Karaush, with [Dictator](https://github.com/kcharukovskyi/dictator)'s speed-ups, unchanged. Pure Rust, no dependencies. |
-| `core` | Model download (SHA-256 checked), live recognition, audio capture (cpal: WASAPI loopback on Windows, Core Audio process tap on macOS 14.6+), translation (Google web endpoint, or OPUS-MT int8 ONNX via onnxruntime with an own SentencePiece encoder). |
+| `core` | Model download (SHA-256 checked), live recognition, audio capture (cpal: WASAPI loopback on Windows, Core Audio process tap, macOS 14.2+), translation (Google web endpoint, or OPUS-MT int8 ONNX via onnxruntime with an own SentencePiece encoder). |
 | `src-tauri`, `ui` | The app: Tauri 2, plain HTML/JS. |
 
 ```sh
