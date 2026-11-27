@@ -62,6 +62,16 @@ jobs:
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         run: npx tauri build --target ${{ matrix.target }} ${{ matrix.cargo_args }}
 
+      # macOS gives an app silence instead of the microphone unless it carries these: check the finished app
+      - name: Check Mac permissions
+        if: runner.os == 'macOS'
+        run: |
+          app="target/${{ matrix.target }}/release/bundle/macos/Hovir.app"
+          codesign -d --entitlements - --xml "$app" | tee /dev/stderr | grep -q "com.apple.security.device.audio-input"
+          codesign -dv "$app" 2>&1 | grep -i "flags"
+          plutil -p "$app/Contents/Info.plist" | grep -E "NSMicrophoneUsageDescription|NSAudioCaptureUsageDescription|LSMinimumSystemVersion"
+          plutil -p "$app/Contents/Info.plist" | grep -q NSMicrophoneUsageDescription
+
       - uses: actions/upload-artifact@v4
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         with:
