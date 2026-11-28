@@ -372,6 +372,9 @@ fn captions_window(app: &AppHandle, s: &Shared, show: bool) -> Result<(), String
         .decorations(false)
         .shadow(false)
         .always_on_top(on_top)
+        // on every desktop, also over a full-screen Zoom: on macOS a full-screen app is a separate desktop, and a
+        // window that belongs to the normal one vanishes from over it once moved
+        .visible_on_all_workspaces(true)
         .skip_taskbar(true)
         .resizable(true);
     // bottom middle of the main screen, like subtitles
