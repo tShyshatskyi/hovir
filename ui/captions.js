@@ -53,8 +53,11 @@ function render() {
   // a new line pushes the text up: slide it instead of jumping
   const grew = box.offsetHeight - before;
   if (grew > 0 && before > 0) {
+    // a slide still under way: carry on from where the text is now
+    const tr = getComputedStyle(box).transform;
+    const now = tr && tr !== 'none' ? new DOMMatrixReadOnly(tr).m42 : 0;
     box.style.transition = 'none';
-    box.style.transform = `translateY(${grew}px)`;
+    box.style.transform = `translateY(${grew + now}px)`;
     void box.offsetHeight;
     box.style.transition = 'transform 220ms ease-out';
     box.style.transform = '';

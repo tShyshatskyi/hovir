@@ -71,3 +71,13 @@ test('final keeps a one-word frozen start', () => {
   t.update('So they');
   assert.strictEqual(t.final('Then they left.'), 'Then they left.');
 });
+
+test('final never matches common word pairs far from where the frozen text ends', () => {
+  const s = new Stable();
+  s.update('So I was trying to say in the');
+  s.update('So I was trying to say in the first');
+  const out = s.final('Well, I wanted to say that in the first place, we met people in the park.');
+  // nothing from the middle is lost, and the start the reader saw stays
+  assert.ok(out.startsWith('So I was trying to say'), out);
+  assert.ok(out.includes('first place, we met people in the park.'), out);
+});

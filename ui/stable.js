@@ -13,15 +13,21 @@
   }
 
   // Where in `t` the text after `frozen` starts: right after it when `t` begins with it, else after the last place
-  // `t` has the last 3 (or 2) frozen words; -1 when it can't be found.
+  // `t` has the last 3 (or 2) frozen words, near where the frozen text should end (pairs like "in the" recur all
+  // over a sentence: a far match would drop the words in between); -1 when it can't be found.
+  const NEAR = 4;
   function after(frozen, t) {
     if (commonPrefix(frozen, t) === frozen.length) return frozen.length;
     for (const k of [3, 2]) {
       if (frozen.length < k) continue;
       const key = frozen.slice(-k).map(norm);
-      for (let i = t.length - k; i >= 0; i--) {
-        if (key.every((w, j) => norm(t[i + j]) === w)) return i + k;
+      let best = -1;
+      for (let i = 0; i + k <= t.length; i++) {
+        const end = i + k;
+        if (Math.abs(end - frozen.length) > NEAR || !key.every((w, j) => norm(t[i + j]) === w)) continue;
+        if (best < 0 || Math.abs(end - frozen.length) < Math.abs(best - frozen.length)) best = end;
       }
+      if (best >= 0) return best;
     }
     return -1;
   }
