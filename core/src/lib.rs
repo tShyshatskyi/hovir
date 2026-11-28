@@ -6,6 +6,7 @@ pub mod audio;
 pub mod models;
 #[cfg(feature = "offline-mt")]
 mod marian;
+pub mod live;
 pub mod mt;
 pub mod online;
 pub mod resample;
