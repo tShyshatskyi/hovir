@@ -8,3 +8,4 @@ node_modules/
 src-tauri/gen/
 LOG.md
 PROGRESS.md
+.superpowers/
