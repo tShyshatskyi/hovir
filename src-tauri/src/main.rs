@@ -7,7 +7,7 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use hovir_core::{asr, audio, detect_lang, models, mt};
+use hovir_core::{asr, audio, detect_lang, live, models, mt, online};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -73,6 +73,8 @@ struct Phrase {
     translation: Option<String>,
     /// unix ms
     at: u64,
+    /// this speaker's sentence number: the live text and translation of the sentence carry the same one
+    seq: u64,
 }
 
 #[derive(Serialize, Clone, Default)]
@@ -297,17 +299,32 @@ fn start_capture(app: &AppHandle, s: &Shared) -> Result<(), String> {
             std::thread::Builder::new()
                 .name(format!("asr-{who}"))
                 .spawn(move || {
+                    // the sentence being spoken, translated again as it grows (grey in the captions)
+                    let mut seq = 0u64;
+                    let mut gate = live::Gate::new();
+                    let app_l = app_r.clone();
+                    let live = live::Live::start(online::translate, move |seq, translation| {
+                        let _ = app_l.emit("live", serde_json::json!({ "who": who, "seq": seq, "translation": translation }));
+                    });
                     asr::run(m, rx, &SPOKEN, &target, 4, || !stop_r.load(Ordering::SeqCst), |o| match o {
                         asr::Out::Partial(text) => {
                             let lang = spoken(detect_lang(&text, &target));
-                            let _ = app_r.emit("partial", serde_json::json!({ "who": who, "text": text, "lang": lang }));
+                            let _ = app_r
+                                .emit("partial", serde_json::json!({ "who": who, "text": text, "lang": lang, "seq": seq }));
+                            let online = s_r.settings.lock().unwrap().online;
+                            if online && lang != target && gate.due(&text, Instant::now()) {
+                                live.submit(seq, lang, &target, text);
+                            }
                         }
                         asr::Out::Phrase { text, lang } => {
+                            live.finish(seq);
+                            gate.reset();
                             let lang = spoken(lang);
                             let id = s_r.next_id.fetch_add(1, Ordering::SeqCst);
                             let to = (lang != target).then(|| target.clone());
                             let at = now_ms();
-                            let p = Phrase { id, who, lang, text: text.clone(), to: to.clone(), translation: None, at };
+                            let p = Phrase { id, who, lang, text: text.clone(), to: to.clone(), translation: None, at, seq };
+                            seq += 1;
                             s_r.phrases.lock().unwrap().push(p.clone());
                             let _ = app_r.emit("phrase", p);
                             if let (Some(to), Some(tx)) = (to, s_r.mt.lock().unwrap().as_ref()) {
