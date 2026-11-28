@@ -1575,7 +1575,7 @@ checksum = "1ad320b3b96fb2a455a0726d16efe0a5afdbd34b71dea5bc53b05ea057714d4e"
 
 [[package]]
 name = "hovir"
-version = "0.1.1"
+version = "0.1.3"
 dependencies = [
  "hovir-core",
  "serde",
@@ -1588,7 +1588,7 @@ dependencies = [
 
 [[package]]
 name = "hovir-core"
-version = "0.1.1"
+version = "0.1.3"
 dependencies = [
  "cpal",
  "flate2",
