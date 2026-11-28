@@ -160,7 +160,8 @@ html:has(body.captions-window), body.captions-window { background: transparent; 
 .captions-window:hover .panel { border-color: rgba(255, 255, 255, 0.25); }
 .caption-lines {
   display: flex; flex-direction: column; gap: 4px;
-  text-align: center;
+  /* left-aligned: new words are added at the end of the line instead of the whole line moving */
+  text-align: left;
   color: #fff;
   font-size: var(--cap-size);
   line-height: 1.25;
@@ -173,7 +174,8 @@ html:has(body.captions-window), body.captions-window { background: transparent; 
 .cap-orig { font-size: 0.62em; font-weight: 500; color: #d8dce2; }
 .cap-text.pending { opacity: 0.6; }
 /* not final yet: may still change */
-.cap-text.live { color: #b4bac2; font-weight: 500; }
+.cap-text.live { color: #c4c9d0; font-weight: 500; }
+.cap-text.live .tail { color: #959ba4; }
 
 .grip { position: fixed; z-index: 10; }
 .grip.n, .grip.s { left: 12px; right: 12px; height: 7px; cursor: ns-resize; }

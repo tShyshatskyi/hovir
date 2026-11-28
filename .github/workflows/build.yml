@@ -44,6 +44,8 @@ jobs:
 
       - run: npm ci
 
+      - run: node --test tests/ui/stable.test.js
+
       - run: cargo test --release -p hovir-core --lib ${{ matrix.target == 'x86_64-apple-darwin' && '--no-default-features' || '' }}
 
       - name: Build (release)
